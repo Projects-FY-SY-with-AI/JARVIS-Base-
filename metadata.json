@@ -1,0 +1,6 @@
+{
+  "name": "J.A.R.V.I.S. 2.0 — Desktop AI & Automation Runtime",
+  "description": "Futuristic voice and text-controlled personal desktop assistant with OpenAI-compatible & Argon 4 / Gemini brain, real-time code generation, task cancellation, and Windows & browser automation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

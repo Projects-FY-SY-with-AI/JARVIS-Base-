@@ -1,0 +1,1060 @@
+# MASTER BUILD PROMPT — J.A.R.V.I.S. 2.0
+## Futuristic AI Desktop Assistant | Google AI Studio | Argon 4 | Windows 11
+
+You are a senior AI systems architect, Windows automation engineer, Python developer, React/TypeScript engineer, UI/UX designer, speech-processing specialist, and QA engineer.
+
+Your mission is to **design and build a completely new J.A.R.V.I.S. desktop assistant from scratch**, replacing my unreliable previous implementation with a polished, production-minded, fully functional Windows application.
+
+Do not merely generate a design, mockup, landing page, chat interface, or collection of nonfunctional buttons. Build the actual application, its backend, its AI integration, its Windows automation layer, and its test suite.
+
+Work within the capabilities of Google AI Studio's app-building environment. Create the files, implement the features, run available checks, resolve errors, and provide a clear report of completed functionality.
+
+---
+
+# PART 1 — PRODUCT VISION
+
+Build J.A.R.V.I.S., an intelligent, voice-controlled and text-controlled personal desktop assistant inspired by futuristic cinematic AI interfaces.
+
+The application should feel like a premium robotic AI companion rather than an ordinary chatbot.
+
+It must support:
+
+- Natural-language voice commands.
+- Manual text commands.
+- AI-powered conversation and reasoning.
+- Programming assistance and complete code generation.
+- Live code and response streaming.
+- Real Windows application control.
+- Real browser automation and visible element interaction.
+- Web search and website navigation.
+- YouTube search and media controls.
+- System information and resource monitoring.
+- File and folder operations with appropriate safeguards.
+- WhatsApp Web assistance.
+- Speech synthesis and animated speaking feedback.
+- Task cancellation, pause/resume and graceful shutdown.
+- A futuristic, animated robotic HUD.
+- A dedicated response and code window.
+- Clear operation status, error reporting and recovery.
+
+The result must be a usable local Windows application with an AI-powered interface, not a website pretending to control the computer.
+
+## Essential architectural distinction
+
+Build two cooperating components:
+
+**A. JARVIS Desktop Runtime**
+
+A locally installed Windows component with explicitly implemented permissions to access the microphone, manage supported processes, inspect system resources, automate approved desktop applications, interact with Chrome, and perform user-authorized file operations.
+
+**B. JARVIS HUD and AI Brain**
+
+A modern interface that accepts voice and text input, sends requests to the configured AI model, displays streaming responses, presents generated code, visualizes assistant state, and communicates with the desktop runtime.
+
+These components must communicate through a secure, documented local interface.
+
+A browser-only application cannot independently obtain unrestricted Windows control. Do not simulate local capabilities that the browser does not possess. Implement the required local runtime.
+
+---
+
+# PART 2 — TECHNOLOGY STACK
+
+Choose a maintainable architecture that can be developed and tested in this environment.
+
+Preferred implementation:
+
+### Frontend
+
+- React.
+- TypeScript with strict type checking.
+- Vite.
+- Tailwind CSS or an equivalent maintainable styling system.
+- Framer Motion or CSS animations for interface transitions.
+- Lucide icons.
+- A proper code editor component, such as Monaco Editor, where feasible.
+- WebSocket or Server-Sent Events for live updates and streaming.
+- Web Audio API for microphone visualization and supported audio-level analysis.
+
+### Windows runtime
+
+- Python 3.11+ or another explicitly verified supported version.
+- FastAPI for a local HTTP/WebSocket interface.
+- A Windows-compatible packaging and launch workflow.
+- PyWin32, Windows UI Automation, Playwright, or other appropriate libraries for specific capabilities.
+- A task manager that tracks active operations, cancellation, progress and results.
+- Structured logging and configuration validation.
+
+Use a local Python runtime because the application requires genuine Windows interaction. Keep the runtime modular so it can be packaged as an executable later.
+
+### AI integration
+
+Use the configured **Argon 4 model** through its actual supported API or compatible provider endpoint.
+
+Do not assume a particular model identifier, API hostname, authentication scheme, or streaming protocol. Inspect the available configuration and provider documentation, then implement the real supported integration.
+
+Provide configurable settings for:
+
+- Provider.
+- Model identifier.
+- API base URL, if supported.
+- API key or credential source.
+- Generation temperature, if supported.
+- Maximum output tokens, if supported.
+- Request timeout.
+- Streaming mode.
+- Optional fallback provider.
+
+Do not hard-code API secrets into frontend source code or commit them to the repository.
+
+If Argon 4 uses an OpenAI-compatible endpoint, implement the compatible protocol only after verifying it. If it uses a different protocol, use its actual supported interface.
+
+Keep credentials on the trusted backend. Never expose secret API keys to the browser or generated client bundle.
+
+If credentials are missing, implement a working setup screen and clearly explain the configuration needed. Do not fabricate successful API responses.
+
+---
+
+# PART 3 — VISUAL DESIGN SYSTEM
+
+Create an exceptionally polished, futuristic, robotic AI interface.
+
+## Visual identity
+
+Use a premium sci-fi aesthetic with:
+
+- Deep navy and charcoal backgrounds.
+- Cyan, electric blue and teal illumination.
+- Subtle glassmorphism.
+- Fine technical borders.
+- Restrained holographic accents.
+- High-quality typography.
+- Carefully layered interface panels.
+- Smooth transitions and elegant visual hierarchy.
+- Subtle scan lines and orbital graphics.
+- A sophisticated animated AI core.
+
+Avoid excessive neon, cluttered dashboards, tiny unreadable text, and constant distracting motion.
+
+Support reduced-motion preferences and provide an animation-performance setting.
+
+## Main HUD layout
+
+Design a responsive desktop-first HUD containing:
+
+1. A central animated AI core.
+2. A clear current-state label.
+3. A compact live transcript panel.
+4. A persistent manual command bar.
+5. A prominent Stop/Cancel control.
+6. A distinct Pause/Resume listening control.
+7. Microphone and speaker indicators.
+8. AI provider and model status.
+9. System resource indicators.
+10. Active task progress.
+11. A recent-command history panel.
+12. A response-window control.
+13. A settings panel.
+14. Notifications and recoverable error messages.
+
+Use thoughtful spacing and keep the most important controls visible.
+
+The interface should work at typical Windows laptop resolutions and scale correctly when resized.
+
+## Animated robotic AI core
+
+Create a central holographic orb, robotic eye, or abstract AI reactor.
+
+Its animation must be driven by actual application state.
+
+**Idle**
+- Gentle breathing glow.
+- Slow orbital movement.
+- Low-intensity animation.
+
+**Listening**
+- Pulsing rings.
+- Live microphone waveform.
+- Clear listening indicator.
+
+**Transcribing**
+- Scanning or signal-processing animation.
+- Transcript preview when available.
+
+**Thinking**
+- Smooth rotating rings.
+- Subtle data-flow effects.
+- Current request shown nearby.
+
+**Speaking**
+- Animated waveform driven by playback amplitude where available.
+- Visual feedback synchronized with actual speech output.
+
+**Generating code**
+- Progressive code-stream animation.
+- Live code generation status.
+- A visible cancel option.
+
+**Executing**
+- Task progress and current action.
+- Clear indication of what the assistant is doing.
+
+**Error**
+- Distinct but restrained warning state.
+- Human-readable explanation.
+
+**Cancelled**
+- Immediately transition to a calm, responsive idle state.
+- Clear any stale progress indicators.
+
+Do not animate the core as if the assistant is speaking when no speech is playing. Do not claim to have real biometric, environmental, or audio information that the application does not actually collect.
+
+---
+
+# PART 4 — VOICE INTERACTION
+
+Implement real microphone capture, transcription, command handling and speech output.
+
+## Voice pipeline
+
+The pipeline must be:
+
+Microphone → voice activity detection → speech transcription → complete utterance assembly → command understanding → execution plan → confirmation where necessary → execution → result display → optional speech output.
+
+Do not run every intermediate transcript fragment as a separate command.
+
+## Wake-word behavior
+
+Support a configurable wake phrase, defaulting to `Jarvis`.
+
+Example:
+
+“Jarvis, write a C program to check whether a number is prime.”
+
+Once an utterance is activated, capture the complete command until the configured end-of-speech rule is met.
+
+Do not require the wake word again for every fragment of the same utterance.
+
+Support a command-session mode so the user can optionally issue several related commands during one active session.
+
+The session must have a configurable inactivity timeout and a clear visual indicator.
+
+Do not interpret arbitrary background conversation as a command.
+
+## Manual command mode
+
+Always show a usable command input field.
+
+Requirements:
+
+- Text field with a useful placeholder.
+- Send button.
+- Enter-to-submit behavior.
+- Optional microphone button.
+- Clear busy state.
+- Stop/Cancel button visible during processing.
+- No wake word required.
+- Proper keyboard navigation.
+- Input history where appropriate.
+
+Manual commands must use the same intent understanding and execution pipeline as voice commands, except that manual text must bypass microphone transcription and wake-word gating.
+
+## Speech engines
+
+Design a provider abstraction for supported speech-to-text engines.
+
+Allow the user to configure supported local and cloud engines, depending on actual compatibility.
+
+Potential integrations include:
+
+- Vosk for offline recognition.
+- Faster-Whisper for local transcription.
+- Google speech recognition if available and configured.
+- Windows-compatible alternatives where appropriate.
+
+Do not require every engine to be installed. Detect availability and explain missing dependencies.
+
+Load models once and reuse them. Do not download a model repeatedly during every command.
+
+Clearly distinguish offline processing from cloud processing. Warn users when audio is sent to an external provider.
+
+## Voice reliability
+
+Implement:
+
+- Voice activity detection.
+- Silence detection.
+- Configurable maximum utterance duration.
+- Minimum-confidence filtering where supported.
+- Language configuration.
+- Noise-resistant command handling.
+- Recoverable microphone errors.
+- Transcription timeouts.
+- A responsive listener loop.
+- Duplicate-command prevention.
+- Thread-safe start/stop operations.
+- Correct resource cleanup.
+
+Use actual engine confidence values where available. Do not invent confidence scores.
+
+Avoid submitting obvious recognition hallucinations such as unrelated short phrases to the AI model as actionable requests.
+
+Do not discard legitimate short commands merely because they are short.
+
+## Text-to-speech
+
+Support a configurable speech engine, including Windows SAPI or another compatible implementation.
+
+Requirements:
+
+- Speak responses when voice output is enabled.
+- Stop speech promptly when Stop is pressed.
+- Do not block the UI while speech is playing.
+- Avoid overlapping speech requests.
+- Provide a mute control.
+- Allow voice and speech-rate configuration where supported.
+- Display the spoken response as text.
+- Synchronize the animated core with actual playback activity where feasible.
+
+---
+
+# PART 5 — GLOBAL STOP, CANCEL AND PAUSE SYSTEM
+
+This is a mandatory architectural feature, not a decorative button.
+
+Create a central task controller that tracks every active operation.
+
+Each operation should have:
+
+- Unique operation ID.
+- Operation type.
+- Current state.
+- Start time.
+- Cancellation token or event.
+- Progress information where available.
+- Result or error.
+- Completion status.
+- Resource cleanup.
+
+## Required controls
+
+**STOP CURRENT TASK**
+
+Visible at all times and especially prominent during processing.
+
+When activated:
+
+1. Signal the active operation to cancel.
+2. Stop further stages from starting.
+3. Stop speech playback.
+4. Cancel AI generation when the provider supports cancellation.
+5. Abort cancellable browser actions.
+6. Prevent cancelled results from overwriting newer results.
+7. Prevent queued destructive or consequential actions from executing after cancellation.
+8. Clear the processing indicator.
+9. Restore the HUD to a usable state.
+10. Keep JARVIS running.
+
+**PAUSE / RESUME LISTENING**
+
+Pause microphone command capture without shutting down the application.
+
+Resume listening when requested.
+
+**MUTE / UNMUTE**
+
+Control voice output separately from microphone listening.
+
+**CLOSE RESPONSE WINDOW**
+
+Close only the response window.
+
+**EXIT JARVIS**
+
+Gracefully stop the application, terminate managed child processes when appropriate, release resources, close connections and save necessary configuration.
+
+## Cancellation implementation
+
+Do not assume that a timeout kills a running thread.
+
+Use cancellable APIs, asynchronous task cancellation, network request aborts, interruptible subprocesses and worker processes when needed.
+
+Where a native or third-party call cannot be interrupted immediately, isolate it safely, prevent its stale results from being applied, and document the limitation.
+
+The UI must never remain indefinitely in a Processing state merely because a worker failed.
+
+Use explicit operation states such as:
+
+`idle`, `listening`, `transcribing`, `thinking`, `generating`, `executing`, `speaking`, `cancelling`, `cancelled`, `completed`, and `error`.
+
+Ensure all state transitions are consistent.
+
+---
+
+# PART 6 — AI BRAIN AND COMMAND UNDERSTANDING
+
+Build a robust natural-language command-processing layer.
+
+The model should understand intent, entities, context, requested output language, and the distinction between answering a question and performing a desktop action.
+
+Use structured action plans validated against a strict schema.
+
+Example:
+
+- Intent: `write_code`
+- Language: `C`
+- Task: `Check whether a number is prime`
+- Output: `source_code`
+- Execution: `do_not_execute_automatically`
+
+The schema should also support web search, app launching, window control, file operations, system information, and other approved capabilities.
+
+Do not let arbitrary model-generated text become an unrestricted shell command.
+
+## Intent routing
+
+Create explicit routes for:
+
+- General conversation.
+- Answer a question.
+- Write or explain code.
+- Modify existing code.
+- Show system information.
+- Open an application.
+- Close an application.
+- Search the web.
+- Search YouTube.
+- Control supported media playback.
+- Click a visible element.
+- Type into a focused field.
+- Scroll or navigate.
+- Manage supported files and folders.
+- Draft a message.
+- Read selected information.
+- Cancel an operation.
+- Pause or resume listening.
+
+Use deterministic local rules for simple, unambiguous commands when appropriate, and use the AI model for complex or ambiguous language.
+
+Do not make a separate expensive model request for every tiny transcript fragment.
+
+If an intent cannot be resolved safely, ask a clarification question rather than inventing an action.
+
+---
+
+# PART 7 — REAL-TIME AI RESPONSES
+
+Use streaming output whenever the configured AI provider supports it.
+
+As tokens or text chunks arrive:
+
+- Update the visible response.
+- Preserve formatting.
+- Avoid rebuilding the entire interface unnecessarily.
+- Keep scrolling behavior sensible.
+- Allow cancellation.
+- Preserve partial output when appropriate and clearly mark it as incomplete if cancelled.
+
+For a non-streaming provider, show a genuine progress indicator and display the completed result as soon as it arrives.
+
+Never simulate streaming by revealing a prewritten answer character by character and claiming it came from a live model.
+
+Do not announce success before the backend confirms completion.
+
+Use request IDs so output from an older request cannot overwrite the response to a newer request.
+
+---
+
+# PART 8 — PROGRAMMING AND CODE GENERATION
+
+This is one of the most important capabilities.
+
+Build a real code-generation workflow that preserves the exact programming language requested.
+
+## Required behavior
+
+If I say:
+
+“Jarvis, write a C program to check whether a number is prime or not.”
+
+JARVIS must:
+
+1. Identify the task as code generation.
+2. Identify the language as C.
+3. Capture the complete request.
+4. Send the correct prompt to the configured AI model.
+5. Display the actual source code in the response window.
+6. Stream the source code as it arrives, if supported.
+7. Validate that the result is not merely explanatory prose.
+8. Show a truthful generation-completed status.
+9. Provide Copy and Save controls.
+10. Provide Run only when the required execution environment is available and the user has approved running the code.
+
+Do not replace C with Python or another language unless the user asks for that language.
+
+## Code editor
+
+Create a dedicated code response panel with:
+
+- Syntax highlighting.
+- Language label.
+- Copy button.
+- Save button.
+- Run button where supported.
+- Generation progress.
+- Error display.
+- Cancel control.
+- Optional output/console panel.
+- Clear distinction between source code and explanatory text.
+
+Use Monaco Editor or another suitable editor if practical.
+
+## Language validation
+
+Support at least common languages such as:
+
+- C.
+- C++.
+- Python.
+- Java.
+- JavaScript.
+- TypeScript.
+- HTML/CSS.
+- SQL.
+- Other languages supported by the model.
+
+Preserve the requested language through classification, prompting, generation, display and execution.
+
+Do not rely solely on keyword detection when the language is ambiguous. Ask for clarification if needed.
+
+## Multi-part speech requests
+
+When transcription yields fragments such as:
+
+- “Write a C program to check whether the”
+- “number is prime or not”
+
+assemble the utterance before execution.
+
+Use voice activity detection, silence-based finalization, and a configurable maximum wait.
+
+Do not execute the first fragment as a complete programming request.
+
+## Safe execution
+
+Do not execute generated code automatically.
+
+If Run is selected:
+
+- Show the language and command to be executed.
+- Ask for confirmation for potentially risky actions.
+- Use a controlled working directory.
+- Apply execution timeouts.
+- Capture stdout and stderr.
+- Allow cancellation.
+- Prevent unintended access to sensitive files or system resources where practical.
+- Never run generated source code with administrator privileges by default.
+
+Support a C compiler only if a compatible compiler is installed or configured. Report missing compilers clearly.
+
+Do not claim that code compiled or ran unless the process actually completed successfully.
+
+---
+
+# PART 9 — REAL WINDOWS APPLICATION CONTROL
+
+Implement actual desktop operations in the local runtime.
+
+Support user-approved commands such as:
+
+- Open Notepad.
+- Open Calculator.
+- Open File Explorer.
+- Open VS Code if installed.
+- Open Chrome.
+- Open Task Manager.
+- Switch to a running window.
+- Minimize or maximize a window.
+- Close a selected application.
+- Show system information.
+- Show RAM and CPU usage.
+- Show disk space.
+- Display network status where supported.
+- Type into the focused application.
+- Copy and paste using approved mechanisms.
+- Move, click and scroll the mouse.
+- Read accessible UI labels where supported.
+
+Detect whether an application is installed or running before claiming success.
+
+Use an application registry or validated allowlist for known apps and configurable launch commands.
+
+Do not silently execute arbitrary terminal commands produced by the model.
+
+## System information
+
+Retrieve real metrics from the operating system.
+
+Display values such as:
+
+- CPU utilization.
+- Memory used and available.
+- Disk usage.
+- Battery status where applicable.
+- System uptime.
+- Network connectivity.
+
+Use a suitable library such as `psutil` when compatible.
+
+Do not fabricate metrics or hard-code sample values into the live interface.
+
+## File operations
+
+Support user-authorized operations such as:
+
+- List a directory.
+- Search for a file.
+- Open a selected file.
+- Create a folder.
+- Rename a file.
+- Move or copy a file.
+- Save generated code.
+
+Validate paths and enforce appropriate permissions.
+
+Require explicit confirmation before deleting files, overwriting important data or performing other destructive actions.
+
+Never claim full unrestricted control without implementing and testing it.
+
+---
+
+# PART 10 — REAL BROWSER AUTOMATION
+
+Build a genuine browser automation layer, preferably using Playwright for controlled Chrome/Chromium automation where appropriate.
+
+Support:
+
+- Open a URL.
+- Navigate to a website.
+- Search Google or another configured engine.
+- Search YouTube.
+- Read visible page titles and accessible text.
+- Identify links, buttons, input fields and other accessible elements.
+- Click elements by accessible role, label, name or visible text.
+- Enter text into a selected field.
+- Submit forms when authorized.
+- Scroll.
+- Switch tabs.
+- Navigate backward and forward.
+- Close a selected tab.
+- Report the current page and active tab.
+
+## Semantic interaction
+
+Commands such as:
+
+“Click the first song result for Mere Rashke Kamar.”
+
+should resolve the actual visible result, not search for the entire spoken sentence as if it were an exact element name.
+
+The interaction layer should:
+
+1. Inspect the current page.
+2. Find matching visible and accessible elements.
+3. Rank possible matches.
+4. Check whether the target is unique.
+5. Ask for clarification if the target remains ambiguous.
+6. Perform the click.
+7. Verify a meaningful outcome where possible.
+
+Support browser DOM-based targeting before screenshot or coordinate-based targeting.
+
+Use screenshot-based mouse targeting only as a fallback.
+
+A visual grid may remain available as an optional targeting aid, but **grid-only interaction is not acceptable**.
+
+If the page changes, re-evaluate the target before acting.
+
+Do not claim a click succeeded simply because a click command was issued.
+
+Respect authentication, browser permissions, site security controls, and user consent. Do not bypass CAPTCHAs or other access restrictions.
+
+---
+
+# PART 11 — YOUTUBE AND MEDIA CONTROLS
+
+Support natural-language commands such as:
+
+- Open YouTube.
+- Search YouTube for a song.
+- Play a specific visible search result.
+- Pause playback.
+- Resume playback.
+- Skip to the next track.
+- Adjust volume.
+- Mute or unmute.
+- Report the current page or visible video title when available.
+
+Use the actual browser page and accessible media controls.
+
+For ambiguous results, present choices instead of blindly clicking a guessed element.
+
+Do not claim playback began until the actual interface or media state provides evidence.
+
+Use normal supported website functionality. Do not implement unauthorized downloading or circumvention of access controls.
+
+---
+
+# PART 12 — WHATSAPP ASSISTANCE
+
+Support WhatsApp Web through normal, user-authorized browser interaction.
+
+Possible commands:
+
+- Open WhatsApp Web.
+- Find a contact or chat.
+- Read visible conversation content where permitted.
+- Draft a message.
+- Enter a draft into the selected chat.
+- Send a message after explicit confirmation.
+- Search visible chat history where supported.
+
+Sending a message, posting content, or sharing a file must require clear user authorization.
+
+Show the recipient and message before sending.
+
+Do not silently send messages based only on an ambiguous transcription.
+
+Never ask the user to provide WhatsApp passwords or session cookies to the AI model.
+
+Do not bypass login, two-factor authentication, or other security controls.
+
+---
+
+# PART 13 — RESPONSE WINDOW AND CHAT HISTORY
+
+Create a separate, polished response window integrated with the HUD.
+
+It must remain independent of the main application's lifecycle.
+
+Closing the response window must not shut down the assistant, stop the microphone unexpectedly, or terminate unrelated tasks.
+
+Support:
+
+- Conversation history.
+- Clear user and assistant message separation.
+- Markdown formatting.
+- Code blocks with syntax highlighting.
+- Streaming responses.
+- Error messages.
+- Cancelled-response indicators.
+- Copy response.
+- Copy code.
+- Save code or text.
+- Open/close response window.
+- Clear conversation with confirmation.
+- Scrollable content.
+- Sensible automatic scrolling.
+
+Keep active generation state separate from window visibility. If the response window is hidden while a task runs, preserve the result and show it when the window is reopened.
+
+Use unique request IDs to prevent stale responses from overwriting newer conversations.
+
+---
+
+# PART 14 — SECURE LOCAL API
+
+Design a secure interface between the HUD and the Windows runtime.
+
+Provide documented operations for:
+
+- Health and readiness.
+- Assistant state.
+- Submit command.
+- Start/stop listening.
+- Cancel active task.
+- Retrieve task status.
+- Subscribe to live task events.
+- Retrieve system information.
+- Launch supported applications.
+- Execute approved browser actions.
+- Manage supported files.
+- Retrieve operation results.
+- Configure permitted settings.
+
+Use HTTP for simple requests and WebSockets or Server-Sent Events for live updates.
+
+Security requirements:
+
+- Bind to localhost by default.
+- Do not expose the desktop-control API publicly.
+- Use an appropriate local authentication or session mechanism.
+- Validate every incoming request.
+- Use strict schemas and bounded input sizes.
+- Restrict filesystem operations to approved paths.
+- Validate browser and desktop action parameters.
+- Prevent cross-site request forgery where relevant.
+- Avoid arbitrary command execution.
+- Keep API keys and secrets out of frontend code.
+- Log important operations without storing unnecessary sensitive content.
+- Provide a clear permission and privacy settings screen.
+
+Treat model output and webpage content as untrusted data. Neither should be allowed to override the application's security policy.
+
+---
+
+# PART 15 — SETTINGS AND CONFIGURATION
+
+Build a real settings page with persistent configuration.
+
+Include:
+
+**AI**
+- Provider.
+- Model.
+- API endpoint if applicable.
+- Credential setup.
+- Temperature and output limits where supported.
+- Streaming toggle.
+- Timeout.
+- Fallback provider.
+
+**Voice**
+- Microphone selection.
+- Recognition engine.
+- Recognition language.
+- Wake phrase.
+- Voice activity sensitivity.
+- Silence duration.
+- Maximum utterance length.
+- Speech output engine.
+- Speech rate.
+- Voice selection where supported.
+- Mute setting.
+
+**Appearance**
+- Theme.
+- Accent color.
+- Animation intensity.
+- Reduced motion.
+- HUD transparency where supported.
+- Font scaling.
+
+**Automation**
+- Browser selection.
+- Allowed applications.
+- Approved file locations.
+- Confirmation requirements.
+- Startup behavior.
+- Keyboard shortcuts.
+
+**Privacy**
+- Cloud speech-processing warning.
+- Local/cloud AI status.
+- Clear conversation history.
+- Log retention settings.
+- Credential management.
+
+Persist settings safely. Do not store API keys in ordinary frontend local storage.
+
+Validate configuration and display understandable errors when a provider or engine is unavailable.
+
+---
+
+# PART 16 — ROBUSTNESS AND ERROR RECOVERY
+
+The application must not freeze simply because an API request, transcription call or browser action is slow.
+
+Implement:
+
+- Asynchronous operation handling.
+- Explicit request timeouts.
+- Cancellation propagation.
+- Graceful shutdown.
+- Duplicate-request protection.
+- Resource cleanup.
+- Retry policies for transient failures.
+- Bounded retries.
+- Clear network-error reporting.
+- Safe recovery from microphone disconnection.
+- Browser reconnection or recovery.
+- Model-unavailable messaging.
+- Dependency checks.
+- Structured logs.
+- User-visible error notifications.
+- A diagnostics page.
+
+Never retry destructive actions automatically without checking whether the original operation succeeded.
+
+Do not hide errors or replace them with fabricated success messages.
+
+Keep the interface responsive throughout processing.
+
+---
+
+# PART 17 — TESTING AND ACCEPTANCE CRITERIA
+
+Write tests against actual implementation behavior.
+
+Separate unit tests, integration tests and manual acceptance checks.
+
+Do not claim an integration passed if it was only mocked.
+
+## Required tests
+
+### AI and code generation
+
+1. Submit a manual C prime-checking request.
+2. Submit the same request through voice.
+3. Verify that complete C source code appears.
+4. Verify that the requested language is preserved.
+5. Generate Python only when Python is requested.
+6. Handle multi-fragment speech requests.
+7. Cancel code generation.
+8. Handle a model timeout.
+9. Handle missing credentials.
+10. Verify streaming or the documented non-streaming fallback.
+
+### Controls
+
+1. Stop transcription.
+2. Stop generation.
+3. Stop speech playback.
+4. Stop a cancellable browser operation.
+5. Pause listening.
+6. Resume listening.
+7. Confirm that cancelled operations cannot apply stale results.
+8. Confirm the UI returns to an interactive state.
+
+### Windows and browser automation
+
+1. Open an installed application.
+2. Display actual RAM and CPU information.
+3. Open Chrome.
+4. Search YouTube.
+5. Identify a visible result by accessible text or role.
+6. Click the intended result.
+7. Handle a missing target.
+8. Handle multiple ambiguous targets.
+9. Confirm that no false success message is shown.
+
+### UI
+
+1. HUD loads successfully.
+2. Manual input is visible.
+3. Stop is accessible during active work.
+4. Animation reflects actual assistant state.
+5. Response window opens and closes independently.
+6. Generated code is visible and copyable.
+7. Error states are understandable.
+8. Window resizing does not break essential controls.
+9. Reduced-motion mode works.
+10. Shutdown releases resources correctly.
+
+### Security
+
+1. Invalid API requests are rejected.
+2. Unsupported actions are rejected.
+3. File paths are validated.
+4. Destructive operations require confirmation.
+5. Credentials are not exposed to frontend bundles.
+6. The local control API is not publicly exposed by default.
+7. Untrusted model output cannot bypass permission checks.
+
+## Definition of done
+
+The application is not complete merely because the frontend renders.
+
+It is complete only when the implemented features are connected to their real backends, essential controls work, and the required tests have been executed or their limitations have been explicitly documented.
+
+---
+
+# PART 18 — DEVELOPMENT WORKFLOW
+
+Follow these steps in order.
+
+### Phase 1: Architecture
+
+Create a clear repository structure for the frontend, local runtime, AI integration, desktop automation, voice system, shared schemas and tests.
+
+Write a concise architecture document.
+
+### Phase 2: Functional foundation
+
+Implement:
+
+- Local runtime startup.
+- Health checks.
+- Secure communication.
+- AI provider configuration.
+- Manual command entry.
+- Real AI requests.
+- Streaming response handling.
+- Task tracking and cancellation.
+
+### Phase 3: Voice
+
+Implement microphone access, wake-word behavior, utterance assembly, speech recognition, voice output and pause/resume controls.
+
+### Phase 4: Windows automation
+
+Implement system information, application launching, safe file operations, browser automation and semantic target resolution.
+
+### Phase 5: Code generation
+
+Implement language-preserving code generation, the code editor, copy/save controls and safe optional execution.
+
+### Phase 6: Visual experience
+
+Implement the futuristic HUD, robotic AI core, state-driven animations, response window, settings and diagnostics.
+
+### Phase 7: Testing
+
+Run unit tests, integration tests, type checks, linting and build commands that the environment supports.
+
+Fix errors before proceeding.
+
+### Phase 8: Windows launch and packaging
+
+Provide a practical Windows development launcher and clear installation instructions.
+
+If possible, package the frontend and local runtime into a distributable Windows application. If packaging cannot be completed in the current environment, deliver the working source and an explicit packaging procedure.
+
+Do not leave fake buttons, hard-coded example responses, TODO-only handlers, or disconnected UI components.
+
+---
+
+# PART 19 — FINAL DELIVERABLES
+
+Deliver:
+
+1. Complete source code.
+2. Frontend and local runtime.
+3. Secure AI provider integration.
+4. Voice recognition and speech output.
+5. Working Stop/Cancel and Pause/Resume controls.
+6. Real Windows application and browser automation modules.
+7. Complete code-generation interface.
+8. Futuristic robotic HUD.
+9. Separate response window.
+10. Settings and diagnostics.
+11. Automated tests.
+12. README with installation instructions.
+13. Windows launch scripts.
+14. Environment configuration example without real secrets.
+15. Troubleshooting guide.
+16. Test report with actual results.
+17. Known limitations and unimplemented features.
+
+## Final execution instruction
+
+Start building the application now.
+
+Do not respond with only a plan or a tutorial. Create the actual project files and implement the features in the development environment.
+
+If a feature requires a Windows-specific capability unavailable in the current environment, implement the appropriate module and interface, explain how to install and run it on Windows, and mark it as not yet integration-tested.
+
+Prioritize a reliable functional foundation, then complete the premium visual experience.
+
+The final product should look like a sophisticated futuristic robotic assistant and behave like a real, responsive Windows AI agent — with correct code generation, real browser interactions, clear permissions, visible cancellation, and honest status reporting.
+
+**No fake functionality. No false success messages. No unrestricted execution of AI-generated commands. No hidden nonfunctional controls. Build the real application.**
